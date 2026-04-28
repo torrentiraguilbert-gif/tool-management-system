@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tool Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🧰 ToolSys</h2>
+
+        <a href="/">🏠 Dashboard</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <h1>Tool Management Dashboard</h1>
+        <p class="subtitle">Manage your tools efficiently using a database system</p>
+
+        <!-- FORM -->
+        <div class="card">
+            <h3>Add New Tool</h3>
+
+            <form action="/add_tool" method="POST">
+
+                <label>Tool Name</label>
+                <input type="text" name="name" required>
+
+                <label>Quantity</label>
+                <input type="number" name="quantity" required>
+
+                <label>Condition</label>
+                <select name="condition">
+                    <option value="Good">Good</option>
+                    <option value="Damaged">Damaged</option>
+                </select>
+
+                <button type="submit">Save Tool</button>
+            </form>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-card">
+            <h3>Tool Records</h3>
+
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Quantity</th>
+                    <th>Condition</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for tool in tools %}
+                <tr>
+                    <td>{{ tool.name }}</td>
+                    <td>{{ tool.quantity }}</td>
+                    <td>{{ tool.condition }}</td>
+                    <td>
+                        <a class="delete-btn" href="/delete/{{ tool.id }}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
